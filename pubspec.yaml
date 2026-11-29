@@ -4,7 +4,7 @@ publish_to: 'none'
 
 ####################################################################################################
 
-version: 1.12.0+23
+version: 1.12.1+24
 # changelog generator : auto-changelog --template keepachangelog --hide-credit -v [version-name]
 
 environment:

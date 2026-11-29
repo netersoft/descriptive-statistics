@@ -70,5 +70,10 @@ class CourseTopicRoute extends GoRouteData with $CourseTopicRoute {
   final String topicId;
 
   @override
-  Page<void> buildPage(BuildContext context, GoRouterState state) => SwipeablePage<void>(builder: (context) => CourseTopicScreen(topicId: topicId));
+  Page<void> buildPage(BuildContext context, GoRouterState state) => SwipeablePage<void>(
+    // One page per topic: without a distinct key, replacing a topic with its sibling
+    // updates the page in place and the screen keeps showing the old topic.
+    key: ValueKey('course-topic-$topicId'),
+    builder: (context) => CourseTopicScreen(topicId: topicId),
+  );
 }
